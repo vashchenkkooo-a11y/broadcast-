@@ -5,7 +5,8 @@
 #include <cryptopp/filters.h>
 
 int main()
-{
+{//гаммированиеCTR (выроботка)
+    //отдельный класс для key и iv 
     using namespace CryptoPP;
 
     byte key[16] = {
@@ -33,9 +34,7 @@ int main()
     Kalyna128::Decryption ctx_dec;
     ctx_dec.SetKey(key, 16);
     ctx_dec.ProcessBlock(ct, dec);
-
-    std::string ciphertext;
-    std::string decrypted;
+    
 //превращаем в читаемый текст(п.ч было в байтах)
 
 std::cout << "ciphertext: " << std::endl;
