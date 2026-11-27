@@ -22,7 +22,11 @@ add_executable(client
     client/auth_service.cpp
     )
 
+add_executable(kalyna Kalyna/kalyna.cpp)
 
+target_link_libraries(kalyna PRIVATE cryptopp)
 
 target_link_libraries(client PRIVATE Boost::json)
 target_link_libraries(server PRIVATE Boost::json)
+target_link_libraries(client PRIVATE Boost::json cryptopp)
+target_link_libraries(server PRIVATE Boost::json cryptopp)
