@@ -39,7 +39,7 @@ int main()
     encryptor.Put(pt, sizeof(pt));
     encryptor.MessageEnd();
 
-    // расшифр
+    //расшифр
     CBC_Mode<Kalyna128>::Decryption ctx_dec;
     ctx_dec.SetKeyWithIV(key, 16, iv, 16);
 
