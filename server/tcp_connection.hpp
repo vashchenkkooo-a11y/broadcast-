@@ -3,6 +3,7 @@
 #include <map>
 #include <boost/asio.hpp> 
 #include <boost/json.hpp>
+#include "../Kalyna/kalyna_cipher.hpp"
 
 using boost::asio::ip::tcp;
 
@@ -37,5 +38,5 @@ private:
   std::string response_; 
   std::string login_;
   std::map<std::string, tcp_connection::pointer> &active_connections_;
-
+  Kalyna cipher_;
 };

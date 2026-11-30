@@ -8,14 +8,14 @@ using namespace CryptoPP;
 
 
 static const BlockPaddingSchemeDef::BlockPaddingScheme padding =
-    BlockPaddingSchemeDef::PKCS_PADDING;
+    BlockPaddingSchemeDef::NO_PADDING;
 
 std::string Kalyna::kalyna_encrypt(const std::string &plaintext)
 {
     std::string ciphertext;
 
     // Шифр
-    CBC_Mode<Kalyna128>::Encryption ctx;
+    CTR_Mode<Kalyna128>::Encryption ctx;
     ctx.SetKeyWithIV(key_, 16, iv_, 16);
 
     StreamTransformationFilter encryptor(
@@ -32,7 +32,7 @@ std::string Kalyna::kalyna_decrypt(const std::string &ciphertext)
     std::string decrypted;
 
     //расшифр
-    CBC_Mode<Kalyna128>::Decryption ctx_dec;
+    CTR_Mode<Kalyna128>::Decryption ctx_dec;
     ctx_dec.SetKeyWithIV(key_, 16, iv_, 16);
 
     StringSource(ciphertext, true,

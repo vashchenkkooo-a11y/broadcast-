@@ -26,7 +26,7 @@ void client::handle_connect(const boost::system::error_code &error)
         reconnect();
         return;
     }
-    std::cout << "Connected!" << std::endl; 
+    std::cout << "Connected!" << std::endl;
     read();
 }
 
@@ -48,18 +48,34 @@ void client::handle_reconnect(const boost::system::error_code &ec)
     {
         socket_ = tcp::socket(io_context_);
         connect(endpoints_);
-        
     }
 }
 
 void client::write(const std::string &request)
 {
-    boost::system::error_code error;
-    boost::asio::async_write(socket_, boost::asio::buffer(request),
+    // std::string ciphertext = cipher_.kalyna_encrypt(request);
+    bool was_empty = outbox_.empty();
+    outbox_.push_back(cipher_.kalyna_encrypt(request));
+
+    if (was_empty)
+    {
+        do_send();
+    }
+    // boost::system::error_code error;
+    // boost::asio::async_write(socket_, boost::asio::buffer(request),
+    //                          boost::bind(&client::handle_write, this,
+    //                                      boost::asio::placeholders::error,
+    //                                      boost::asio::placeholders::bytes_transferred));
+}
+
+void client::do_send()
+{
+    boost::asio::async_write(socket_, boost::asio::buffer(outbox_.front()),
                              boost::bind(&client::handle_write, this,
                                          boost::asio::placeholders::error,
                                          boost::asio::placeholders::bytes_transferred));
 }
+
 void client::handle_write(const boost::system::error_code &error, size_t bytes_transferred)
 {
     if (error)
@@ -68,8 +84,13 @@ void client::handle_write(const boost::system::error_code &error, size_t bytes_t
         reconnect();
         return;
     }
-    read();
+    // read();
+    outbox_.pop_front(); //отправка завершена - убираем из очереди
+    if (!outbox_.empty())
+        do_send(); //если ещё что-то есть - отправляем
+        
 }
+
 
 void client::read()
 {

@@ -5,6 +5,7 @@
 #include "serializer.hpp"
 #include "../shared/const.hpp"
 
+
 void tcp_connection::start()
 {
   read();
@@ -47,10 +48,12 @@ void tcp_connection::handle_read(const boost::system::error_code &error, std::si
   return;
   }
   // buf_[bytes_transferred] = '\0';
- 
+ std::string encrypted(buf_.data(), bytes_transferred);
+ std::string decrypted = cipher_.kalyna_decrypt(encrypted);
   parser parser;
   boost::json::object obj_request;
-  obj_request = parser.parse(std::string(buf_.data(), bytes_transferred));
+  // obj_request = parser.parse(std::string(buf_.data(), bytes_transferred));
+  obj_request = parser.parse(decrypted);
 
   boost::json::string event = obj_request["event"].as_string();
   boost::json::object data = obj_request["data"].as_object();

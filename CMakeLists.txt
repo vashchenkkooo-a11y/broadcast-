@@ -12,6 +12,7 @@ add_executable(server
     shared/parser.cpp
     server/serializer.cpp
     shared/const.hpp 
+    Kalyna/kalyna_cipher.cpp
 )
 
 add_executable(client 
@@ -21,13 +22,11 @@ add_executable(client
     client/main.cpp
     shared/const.hpp 
     client/auth_service.cpp
+    Kalyna/kalyna_cipher.cpp
     )
 
-add_executable(Kalyna Kalyna/kalyna_cipher.cpp)
+add_library(kalinka STATIC Kalyna/kalyna_cipher.cpp)
 
-target_link_libraries(Kalyna PRIVATE cryptopp)
-
-target_link_libraries(client PRIVATE Boost::json)
-target_link_libraries(server PRIVATE Boost::json)
-target_link_libraries(client PRIVATE Boost::json cryptopp)
-target_link_libraries(server PRIVATE Boost::json cryptopp)
+target_link_libraries(kalinka PUBLIC cryptopp)
+target_link_libraries(client PRIVATE Boost::json kalinka)
+target_link_libraries(server PRIVATE Boost::json kalinka)
